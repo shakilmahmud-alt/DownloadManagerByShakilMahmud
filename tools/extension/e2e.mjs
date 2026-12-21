@@ -326,7 +326,7 @@ const proxyLog = [];
 const pac = () => `function FindProxyForURL(url, host) { return host === "${PROXY_HOST}" ? "PROXY 127.0.0.1:${PROXY_PORT}" : "DIRECT"; }`;
 // The extension's own address in Firefox (moz-extension://UUID/), fixed in the test profile so
 // its pages (the popup) can be opened in a tab.
-const FIREFOX_ID = "integration@misterdownloadmanager.com";
+const FIREFOX_ID = "integration@downloadmanagerbyshakilmahmud.com";
 // The extensions the browsers load: pack.ps1's, or their copies for E2E_HOST_NAME (testHost).
 let chromiumExtension = path.join(root, "target", "extension", "chromium");
 let firefoxExtension = { type: "archivePath", path: path.join(root, "target", "extension", "mdm-firefox.xpi") };
@@ -5603,8 +5603,8 @@ thumb.addEventListener("mouseleave", () => { preview.classList.add("off"); docum
     const firefox = t.kind === "firefox";
     const en = JSON.parse(fs.readFileSync(path.join(root, "extension", "_locales", "en", "messages.json"), "utf8"));
     const want = firefox
-      ? { text: en.popup_by_hand_firefox.message, link: en.popup_store_firefox.message, href: "https://addons.mozilla.org/firefox/addon/mister-download-manager/" }
-      : { text: en.popup_by_hand.message, link: en.popup_store_chrome.message, href: "https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp" };
+      ? { text: en.popup_by_hand_firefox.message, link: en.popup_store_firefox.message, href: "https://shakilmahmud.vercel.app/dmbyshakil/help/browser-help.html" }
+      : { text: en.popup_by_hand.message, link: en.popup_store_chrome.message, href: "https://shakilmahmud.vercel.app/dmbyshakil/help/browser-help.html" };
     const p = await t.session.tab(`${t.session.base}popup.html`);
     try {
       if (p.viewport) await p.viewport(400, 548);

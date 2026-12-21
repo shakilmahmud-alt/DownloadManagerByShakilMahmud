@@ -7,15 +7,17 @@ pub const UNPACKED_ID: &str = "oogbclbbninliongijffeeggalppliok";
 /// Its ID in the Chrome Web Store, which signs it with the store's own key
 /// (tools/extension/pack.ps1 leaves the manifest's key out of the store's copy). [`store_id`] is
 /// `None` while this is not a valid ID (a placeholder), and then nothing names it.
-pub const STORE_ID: &str = "ejoleppdfgjdndddcjoehopknmlglojp";
+pub const STORE_ID: &str = "STORE_ID_PENDING";
+/// Upstream Chrome Web Store ID of Mister Download Manager: never served or offered, only cleaned
+/// up from External Extensions if an earlier install registered it.
+pub const LEGACY_STORE_ID: &str = "ejoleppdfgjdndddcjoehopknmlglojp";
 /// Its IDs in Microsoft Edge Add-ons and Opera add-ons, which give their own; placeholders until
 /// listed there, never served then (`valid_id`).
 pub const OTHER_STORE_IDS: [&str; 2] = ["EDGE_ADDONS_ID_PENDING", "OPERA_ADDONS_ID_PENDING"];
-/// The Firefox add-on's page on addons.mozilla.org (listed: Firefox installs and updates it from
-/// there).
-pub const FIREFOX_PAGE: &str = "https://addons.mozilla.org/firefox/addon/mister-download-manager/";
+/// The Firefox add-on's page (self-hosted help until listed on AMO).
+pub const FIREFOX_PAGE: &str = "https://shakilmahmud.vercel.app/dmbyshakil/help/browser-help.html";
 /// The Firefox add-on's ID (extension/manifest.firefox.json).
-pub const FIREFOX_ID: &str = "integration@misterdownloadmanager.com";
+pub const FIREFOX_ID: &str = "integration@downloadmanagerbyshakilmahmud.com";
 /// Chrome's update service: an external-install entry naming it makes Chrome offer the store's
 /// extension at its next start (developer.chrome.com, "Alternative extension distribution
 /// options").
@@ -54,7 +56,7 @@ pub fn store_page() -> Option<String> {
 /// The tutorial that adds the extension: from the stores, and by hand (a build of its own, or
 /// a browser that can't use its store). Its file in docs/: the app opens it on the website, in
 /// the interface language (the app's help::page_url).
-pub const GUIDE_DOC: &str = "guide-catch-browser-downloads.md";
+pub const GUIDE_DOC: &str = "browser-help.md";
 
 /// The help page for a browser that doesn't reach Download Manager by Shakil Mahmud, at the section for
 /// `why` (the native host's reasons, and the app's own checks): its file in docs/ and the
@@ -126,17 +128,15 @@ mod tests {
         assert_eq!(store_page(), None);
     }
 
-    /// The store's copy and the app folder's (unpacked) both reach the host: the manifests'
-    /// allowed_origins and the host's own caller check are this list.
+    /// The app folder's unpacked copy reaches the host while the store ID is a placeholder:
+    /// the manifest's allowed_origins and the host's own caller check only allow valid IDs.
     #[test]
     fn store_and_unpacked_both_served() {
-        assert_eq!(STORE_ID, "ejoleppdfgjdndddcjoehopknmlglojp");
+        assert_eq!(store_id(), None);
         assert_eq!(UNPACKED_ID, "oogbclbbninliongijffeeggalppliok");
         let ids = chromium_ids();
-        assert!(
-            ids.contains(&UNPACKED_ID) && ids.contains(&STORE_ID),
-            "{ids:?}"
-        );
+        assert_eq!(ids, vec![UNPACKED_ID]);
+        assert!(!ids.contains(&LEGACY_STORE_ID));
     }
 
     #[test]

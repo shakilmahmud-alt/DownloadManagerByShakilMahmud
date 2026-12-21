@@ -304,29 +304,18 @@ fn zen_and_helium_alone_are_registered() {
         serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap()
     };
     assert!(manifest(&mozilla_hosts)["allowed_extensions"].is_array());
-    // Both copies of the extension connect: the Chrome Web Store's and the app folder's.
+    // The bundled unpacked extension connects while no Chrome Web Store ID is listed.
     let origins = manifest(&helium_hosts)["allowed_origins"].clone();
-    for id in [
-        "ejoleppdfgjdndddcjoehopknmlglojp",
-        "oogbclbbninliongijffeeggalppliok",
-    ] {
-        let origin = serde_json::json!(format!("chrome-extension://{id}/"));
-        assert!(origins.as_array().unwrap().contains(&origin), "{origins}");
-    }
-    // #685: Helium offers the store's extension at its next start, from its own folder, through
-    // its own services (its name for the store; Google's answers it "no update").
-    let offer = helium.join("External Extensions/ejoleppdfgjdndddcjoehopknmlglojp.json");
-    let offered: serde_json::Value =
-        serde_json::from_str(&std::fs::read_to_string(&offer).unwrap()).unwrap();
-    assert_eq!(
-        offered["external_update_url"],
-        "https://update-url-to-be-replaced.qjz9zk"
-    );
+    let unpacked = serde_json::json!("chrome-extension://oogbclbbninliongijffeeggalppliok/");
+    assert!(origins.as_array().unwrap().contains(&unpacked), "{origins}");
+    // No external offer is written for the old upstream extension ID.
+    let legacy_offer = helium.join("External Extensions/ejoleppdfgjdndddcjoehopknmlglojp.json");
+    assert!(!legacy_offer.exists());
     host("--unregister");
     for dir in [&mozilla_hosts, &helium_hosts] {
         assert!(!dir.join("com.downloadmanagerbyshakilmahmud.host.json").exists());
     }
-    assert!(!offer.exists());
+    assert!(!legacy_offer.exists());
     let _ = std::fs::remove_dir_all(&home);
 }
 

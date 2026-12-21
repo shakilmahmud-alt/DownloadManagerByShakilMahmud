@@ -71,7 +71,7 @@ use mdm_ipc::browsers::HOST_NAME;
 use mdm_ipc::browsers::{
     Family, Holder, HostEntries, RegView, Repair, WINDOWS_HOST_KEYS, test_registry,
 };
-use mdm_ipc::extension::{FIREFOX_ID, STORE_ID, chromium_ids, store_id};
+use mdm_ipc::extension::{FIREFOX_ID, LEGACY_STORE_ID, chromium_ids, store_id};
 
 /// Chrome's external extensions: an entry naming the store's extension makes Chrome offer it at
 /// its next start ("New extension added"), the user turning it on there. HKLM's is read from the
@@ -1664,6 +1664,16 @@ fn register(all_users: bool) -> Result<(), String> {
             clear_32_bit(key, &manifest)?;
         }
     }
+    // Remove any legacy Chrome Web Store external-extension offer for the old upstream extension.
+    let (legacy_user, _) = reg_path(RegView::User, &format!(r"{CHROME_EXTERNAL_KEY}\{LEGACY_STORE_ID}"));
+    let _ = reg(&["delete", &legacy_user, "/f", "/reg:32"]);
+    if all_users {
+        let (legacy_machine, _) = reg_path(
+            RegView::Machine32,
+            &format!(r"{CHROME_EXTERNAL_KEY}\{LEGACY_STORE_ID}"),
+        );
+        let _ = reg(&["delete", &legacy_machine, "/f", "/reg:32"]);
+    }
     // Chrome offers the store's extension once it is listed (never a placeholder ID).
     if let Some(id) = store_id() {
         let view = if all_users {
@@ -1770,8 +1780,10 @@ fn unregister(all_users: bool) -> Result<(), String> {
     } else {
         RegView::User
     };
-    let (path, _) = reg_path(external, &format!(r"{CHROME_EXTERNAL_KEY}\{STORE_ID}"));
-    let _ = reg(&["delete", &path, "/f", "/reg:32"]);
+    for id in store_id().into_iter().chain([LEGACY_STORE_ID]) {
+        let (path, _) = reg_path(external, &format!(r"{CHROME_EXTERNAL_KEY}\{id}"));
+        let _ = reg(&["delete", &path, "/f", "/reg:32"]);
+    }
     let _ = std::fs::remove_file(dir.join(format!("{HOST_NAME}.json")));
     let _ = std::fs::remove_file(dir.join(format!("{HOST_NAME}.firefox.json")));
     println!("unregistered {HOST_NAME}");
@@ -1924,6 +1936,10 @@ fn register_as(all_users: bool, at_start: bool) -> Result<(), String> {
     if !failed.is_empty() {
         return Err(failed.join("; "));
     }
+    // Remove any legacy Chrome Web Store external-extension offer for the old upstream extension.
+    for (dir, _) in external_dirs(all_users) {
+        let _ = std::fs::remove_file(dir.join(format!("{LEGACY_STORE_ID}.json")));
+    }
     // Linux, the .deb's or .rpm's helper for one user: no offer in the home folder, which the
     // package manager couldn't take away with the package (#266); the app's window offers it.
     #[cfg(target_os = "linux")]
@@ -1949,7 +1965,9 @@ fn unregister(all_users: bool) -> Result<(), String> {
         let _ = std::fs::remove_file(dir.join(format!("{HOST_NAME}.json")));
     }
     for (dir, _) in external_dirs(all_users) {
-        let _ = std::fs::remove_file(dir.join(format!("{STORE_ID}.json")));
+        for id in store_id().into_iter().chain([LEGACY_STORE_ID]) {
+            let _ = std::fs::remove_file(dir.join(format!("{id}.json")));
+        }
     }
     println!("unregistered {HOST_NAME}");
     Ok(())
@@ -2140,25 +2158,22 @@ mod tests {
         assert_eq!(bundle_of(std::path::Path::new("/usr/bin/nmhost")), None);
     }
 
-    /// The Chrome Web Store's copy and the app folder's (unpacked) both connect, and both are
-    /// served: the manifest's allowed_origins and the host's own caller check agree.
+    /// The app folder's unpacked copy connects and is served, while unknown or legacy IDs are not.
     #[test]
     fn store_and_unpacked_extensions_both_allowed() {
         let manifest = chromium_manifest(&this_program().unwrap());
-        for id in [
-            "ejoleppdfgjdndddcjoehopknmlglojp",
-            "oogbclbbninliongijffeeggalppliok",
-        ] {
-            let o = format!("chrome-extension://{id}/");
-            assert!(
-                manifest["allowed_origins"]
-                    .as_array()
-                    .unwrap()
-                    .contains(&serde_json::json!(o)),
-                "{manifest}"
-            );
-            assert!(our_caller(&[o]));
-        }
+        let o = "chrome-extension://oogbclbbninliongijffeeggalppliok/";
+        assert!(
+            manifest["allowed_origins"]
+                .as_array()
+                .unwrap()
+                .contains(&serde_json::json!(o)),
+            "{manifest}"
+        );
+        assert!(our_caller(&[o.into()]));
+        assert!(!our_caller(&[
+            "chrome-extension://ejoleppdfgjdndddcjoehopknmlglojp/".into()
+        ]));
         assert!(!our_caller(&[
             "chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/".into()
         ]));
