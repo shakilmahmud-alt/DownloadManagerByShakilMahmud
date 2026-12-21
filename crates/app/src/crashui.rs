@@ -358,7 +358,7 @@ fn prepare(job: &Job, shared: Arc<Mutex<Shared>>, ctx: egui::Context) {
         let Ok(http) = mdm_engine::tls::configure(mdm_engine::net::with_system_proxy(
             reqwest::Client::builder(),
         ))
-        .user_agent(concat!("MisterDownloadManager/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("DownloadManagerByShakilMahmud/", env!("CARGO_PKG_VERSION")))
         .timeout(Duration::from_secs(120))
         .build() else {
             return;

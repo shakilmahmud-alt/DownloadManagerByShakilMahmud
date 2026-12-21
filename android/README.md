@@ -1,4 +1,4 @@
-# Mister Download Manager for Android
+# Download Manager by Shakil Mahmud for Android
 
 The Android app: MDM's own engine and interface (crates/app) in a GameActivity, laid out for a
 phone. `crates/android` is the native library the activity loads (`libmdm.so`); this folder is
@@ -132,7 +132,7 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
       the computer awake for sharing either). So no `specialUse` service, and nothing to declare
       for it. If one is added for sharing in the background, its `<service>` must declare the
       `android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE` property, and the Play Console declaration
-      would say: *"Mister Download Manager shares the BitTorrent downloads the user chose to keep
+      would say: *"Download Manager by Shakil Mahmud shares the BitTorrent downloads the user chose to keep
       sharing after they complete (seeding), as BitTorrent asks of every peer. The service runs
       only while such a torrent is being shared, shows an ongoing notification naming it with a
       Stop button, and ends when the user stops sharing or the share ratio or time limit the

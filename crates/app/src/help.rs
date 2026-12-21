@@ -1912,38 +1912,38 @@ mod tests {
         let at = |doc, lang| page_url(doc, lang);
         assert_eq!(
             at("README.md", "en"),
-            "https://misterdownloadmanager.com/help/"
+            "https://shakilmahmud.vercel.app/dmbyshakil/help/"
         );
         assert_eq!(
             at("README.md#tutorials", "en"),
-            "https://misterdownloadmanager.com/help/#tutorials"
+            "https://shakilmahmud.vercel.app/dmbyshakil/help/#tutorials"
         );
         assert_eq!(
             at("video.md", "de"),
-            "https://misterdownloadmanager.com/de/help/video.html"
+            "https://shakilmahmud.vercel.app/dmbyshakil/help/video.html"
         );
         assert_eq!(
             at("queues-and-scheduler.md#the-scheduler-window", "ar"),
-            "https://misterdownloadmanager.com/ar/help/queues-and-scheduler.html#the-scheduler-window"
+            "https://shakilmahmud.vercel.app/dmbyshakil/help/queues-and-scheduler.html#the-scheduler-window"
         );
-        assert_eq!(at("", "fr"), "https://misterdownloadmanager.com/fr/");
-        assert_eq!(at("", "en"), "https://misterdownloadmanager.com/");
-        // The site's folders: its own codes, a region read as its language, else English.
-        for (lang, folder) in [
-            ("pt-br", "/pt-br"),
-            ("pt", "/pt"),
-            ("zh-hans", "/zh-hans"),
-            ("es-mx", "/es"),
-            ("fr-ca", "/fr"),
-            ("zh-hant", ""),
-            ("sv", ""),
-            ("ca-es-valencia", ""),
-            ("he", ""),
-            ("", ""),
+        assert_eq!(at("", "fr"), "https://shakilmahmud.vercel.app/dmbyshakil/");
+        assert_eq!(at("", "en"), "https://shakilmahmud.vercel.app/dmbyshakil/");
+        // The site is in English only (site_lang returns None).
+        for lang in [
+            "pt-br",
+            "pt",
+            "zh-hans",
+            "es-mx",
+            "fr-ca",
+            "zh-hant",
+            "sv",
+            "ca-es-valencia",
+            "he",
+            "",
         ] {
             assert_eq!(
                 at("options.md", lang),
-                format!("https://misterdownloadmanager.com{folder}/help/options.html"),
+                "https://shakilmahmud.vercel.app/dmbyshakil/help/options.html",
                 "{lang}"
             );
         }
@@ -1990,26 +1990,12 @@ mod tests {
 
     #[test]
     fn the_contributors_page_is_the_websites_in_every_language() {
-        // English is at the root (SITE_LANGS leaves it out); the others get their folder, as
-        // page_url's pages do.
-        assert_eq!(
-            contributors_page("en"),
-            "https://misterdownloadmanager.com/contributors.html"
-        );
-        assert_eq!(
-            contributors_page("de"),
-            "https://misterdownloadmanager.com/de/contributors.html"
-        );
-        // A regional code reads its base language.
-        assert_eq!(
-            contributors_page("es-mx"),
-            "https://misterdownloadmanager.com/es/contributors.html"
-        );
-        // The site has Simplified Chinese only.
-        assert_eq!(
-            contributors_page("zh-hant"),
-            "https://misterdownloadmanager.com/contributors.html"
-        );
+        for lang in ["en", "de", "es-mx", "zh-hant"] {
+            assert_eq!(
+                contributors_page(lang),
+                "https://shakilmahmud.vercel.app/dmbyshakil/contributors.html"
+            );
+        }
     }
 
     /// Every user guide page the program links to (`doc` as page_url takes it): the literal
@@ -2023,9 +2009,10 @@ mod tests {
             docs.push(mdm_ipc::extension::help_doc(why));
         }
         let calls = regex::Regex::new(r#"(?:open_page|HelpPage)\(\s*"([^"]+)""#).unwrap();
-        let site =
-            regex::Regex::new(r"https://misterdownloadmanager\.com/help/([\w.-]*)(#[\w-]+)?")
-                .unwrap();
+        let site = regex::Regex::new(
+            r"https://shakilmahmud\.vercel\.app/dmbyshakil/help/([\w.-]*)(#[\w-]+)?",
+        )
+        .unwrap();
         let mut files = vec![];
         let mut dirs = vec![root().join("crates"), root().join("extension")];
         while let Some(dir) = dirs.pop() {

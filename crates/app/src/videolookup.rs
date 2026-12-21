@@ -2169,7 +2169,9 @@ mod tests {
         );
         assert!(!notice.link.is_empty());
         assert!(
-            notice.url.starts_with("https://misterdownloadmanager.com/")
+            notice
+                .url
+                .starts_with("https://shakilmahmud.vercel.app/dmbyshakil/")
                 && notice.url.ends_with("/help/video.html#javascript-runtime"),
             "{}",
             notice.url
@@ -2229,7 +2231,9 @@ mod tests {
         assert_eq!(notice.text, crate::videodlg::outdated_system_ytdlp_note());
         assert!(!notice.link.is_empty());
         assert!(
-            notice.url.starts_with("https://misterdownloadmanager.com/")
+            notice
+                .url
+                .starts_with("https://shakilmahmud.vercel.app/dmbyshakil/")
                 && notice.url.ends_with("/help/video.html#helper-updates"),
             "{}",
             notice.url
