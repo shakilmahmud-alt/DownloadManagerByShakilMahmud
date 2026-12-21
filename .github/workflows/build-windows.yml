@@ -33,7 +33,18 @@ jobs:
         - arch: arm64
           runner: ubuntu-22.04-arm
     runs-on: ${{ matrix.runner }}
+    env:
+      CARGO_PROFILE_RELEASE_LTO: ${{ matrix.arch == 'arm64' && 'thin' || 'fat' }}
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: ${{ matrix.arch == 'arm64' && '4' || '1' }}
     steps:
+    - name: More memory (private repositories get small runners)
+      run: |
+        sudo swapoff -a 2>/dev/null || true
+        for d in /mnt /; do
+          sudo fallocate -l 10G "$d/dmswap" 2>/dev/null && sudo chmod 600 "$d/dmswap" && sudo mkswap "$d/dmswap" >/dev/null && sudo swapon "$d/dmswap" && break
+          sudo rm -f "$d/dmswap"
+        done
+        free -h
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       with:
         persist-credentials: false
@@ -126,6 +137,14 @@ jobs:
     env:
       NDK_VERSION: 28.2.13676358
     steps:
+    - name: More memory (private repositories get small runners)
+      run: |
+        sudo swapoff -a 2>/dev/null || true
+        for d in /mnt /; do
+          sudo fallocate -l 10G "$d/dmswap" 2>/dev/null && sudo chmod 600 "$d/dmswap" && sudo mkswap "$d/dmswap" >/dev/null && sudo swapon "$d/dmswap" && break
+          sudo rm -f "$d/dmswap"
+        done
+        free -h
     - name: Signing key
       env:
         B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
@@ -167,7 +186,7 @@ jobs:
       with:
         abis: arm64-v8a,armeabi-v7a
     - name: APK
-      run: 'node tools/android/build-android.mjs assembleFullRelease -Pmdm.abis=arm64-v8a,armeabi-v7a -Pmdm.cargoProfile=release -Pmdm.requireSigning=true --no-daemon --console=plain
+      run: 'node tools/android/build-android.mjs assembleFullRelease -Pmdm.abis=arm64-v8a,armeabi-v7a -Pmdm.cargoProfile=android-ci -Pmdm.requireSigning=true --no-daemon --console=plain
 
         mkdir -p out
 
