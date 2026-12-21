@@ -3,7 +3,7 @@
 A free download manager for Windows, Linux, macOS and Android.
 
 Website: https://shakilmahmud.vercel.app/dmbyshakil/
-Downloads (SourceForge): https://sourceforge.net/projects/dm-by-shakil-mahmud/files/build-5/
+Downloads (SourceForge): https://sourceforge.net/projects/dm-by-shakil-mahmud/files/build-6/
 
 Contact: msmraqeeb@gmail.com
 
