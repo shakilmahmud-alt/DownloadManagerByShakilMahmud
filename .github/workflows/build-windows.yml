@@ -217,6 +217,8 @@ jobs:
 
         sha256sum * > ../SHA256SUMS.txt && mv ../SHA256SUMS.txt .
 
+        gh release delete "build-${{ github.run_number }}" --cleanup-tag -y 2>/dev/null || true
+
         gh release create "build-${{ github.run_number }}" * --target "${{ github.sha }}" --title "Download Manager by Shakil Mahmud (build ${{ github.run_number }})" --notes "Windows, Linux, macOS and Android." --latest
 
         '
