@@ -1,0 +1,44 @@
+name: Build macOS app
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "macOS machine (try another if one is not available)"
+        type: choice
+        default: macos-14
+        options:
+          - macos-14
+          - macos-15
+          - macos-latest
+          - macos-13
+permissions:
+  contents: write
+jobs:
+  macos:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: rustup show active-toolchain || rustup toolchain install
+      - name: Apple Silicon and Intel .dmg
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/installer/build-macos.sh
+      - name: Add to the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -e
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          cd target/dist
+          for f in DownloadManagerByShakilMahmud-[0-9]*-macos-*.dmg; do
+            [ -e "$f" ] || continue
+            arch=${f##*-macos-}
+            cp "$f" "DownloadManagerByShakilMahmud-macos-$arch"
+          done
+          ls -l
+          gh release download "$tag" --pattern SHA256SUMS.txt --dir . || true
+          shasum -a 256 *.dmg >> SHA256SUMS.txt
+          gh release upload "$tag" *.dmg SHA256SUMS.txt --clobber

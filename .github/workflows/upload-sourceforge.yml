@@ -1,0 +1,70 @@
+name: Upload to SourceForge
+# Run by hand after "Build all apps" (and "Build macOS app") have finished: takes the newest
+# release's files, puts them in a folder of their own on SourceForge, removes every older folder
+# and sets each system's green Download button.
+# Secrets: SF_USER (SourceForge user name), SF_SSH_KEY (private key whose public half is in
+# SourceForge > Account > SSH Settings), SF_API_KEY (optional: SourceForge > Account > Services >
+# Releases API key, for the green Download buttons).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release to upload (empty = the latest)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+env:
+  SF_PROJECT: dm-by-shakil-mahmud
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -e
+          tag="${{ inputs.tag }}"
+          [ -n "$tag" ] || tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          mkdir -p "stage/$tag"
+          gh release download "$tag" --dir "stage/$tag"
+          # Only the stable names (DownloadManagerByShakilMahmud-setup.exe ...) and the checksums:
+          # one file per system, no copies under versioned names.
+          cd "stage/$tag"
+          rm -f *symbols* *functions*
+          ls -l
+      - name: Upload (older folders are removed)
+        env:
+          SF_USER: ${{ secrets.SF_USER }}
+          SF_SSH_KEY: ${{ secrets.SF_SSH_KEY }}
+        run: |
+          set -e
+          [ -n "$SF_USER" ] && [ -n "$SF_SSH_KEY" ] || { echo "Add the secrets SF_USER and SF_SSH_KEY first."; exit 1; }
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SF_SSH_KEY" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | sed '/^$/d' > ~/.ssh/sf_key
+          chmod 600 ~/.ssh/sf_key
+          # Why a connection fails shows here (the key's fingerprint is public, the key itself is not printed).
+          ssh-keygen -y -f ~/.ssh/sf_key > /dev/null || { echo "SF_SSH_KEY is not a valid private key (paste the whole file, with its BEGIN and END lines)."; exit 1; }
+          ssh-keygen -lf ~/.ssh/sf_key 2>/dev/null || true
+          ssh -v -i ~/.ssh/sf_key -o StrictHostKeyChecking=accept-new -o BatchMode=yes "$SF_USER@frs.sourceforge.net" exit 2>&1 | grep -E "Offering|Authentications|Permission|denied|Accepted|closed|debug1: (Authenticat|Server accepts)" || true
+          # stage/ holds only this release's folder, so --delete removes the older ones.
+          rsync -rv --delete -e "ssh -i ~/.ssh/sf_key -o StrictHostKeyChecking=accept-new -o BatchMode=yes" stage/ \
+            "$SF_USER@frs.sourceforge.net:/home/frs/project/$SF_PROJECT/"
+      - name: Green Download buttons
+        continue-on-error: true
+        env:
+          SF_API_KEY: ${{ secrets.SF_API_KEY }}
+        run: |
+          [ -n "$SF_API_KEY" ] || { echo "No SF_API_KEY: set the default downloads by hand."; exit 0; }
+          set_default() {
+            curl -fsS -X PUT -H "Accept: application/json" \
+              -d "default=$2" -d "api_key=$SF_API_KEY" \
+              "https://sourceforge.net/projects/$SF_PROJECT/files/$TAG/$1"
+          }
+          set_default DownloadManagerByShakilMahmud-setup.exe windows
+          set_default DownloadManagerByShakilMahmud-linux-x86_64.AppImage linux
+          set_default DownloadManagerByShakilMahmud-macos-arm64.dmg mac
+          ls stage/$TAG | grep -i '\.apk$' | head -1 | while read f; do set_default "$f" android; done
