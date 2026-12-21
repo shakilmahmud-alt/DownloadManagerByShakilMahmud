@@ -270,7 +270,7 @@
     "message": "צמד"
   },
   "popup_remote_help": {
-    "message": "פתח את הכתובת שלו פעם אחת וקבל את האישור שלו, ואז הזן קוד מ'אפשרויות', 'מרוחק', 'צמד התקן' (או misterdownloadmanager-cli pair)."
+    "message": "פתח את הכתובת שלו פעם אחת וקבל את האישור שלו, ואז הזן קוד מ'אפשרויות', 'מרוחק', 'צמד התקן' (או downloadmanagerbyshakilmahmud-cli pair)."
   },
   "status_remote": {
     "message": "ההורדות עוברות אל $address$",

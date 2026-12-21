@@ -270,7 +270,7 @@
     "message": "Párosítás"
   },
   "popup_remote_help": {
-    "message": "Nyissa meg egyszer a címét, és fogadja el a tanúsítványát, majd adja meg a kódot a Beállítások, Távoli, Eszköz párosítása (vagy misterdownloadmanager-cli pair) menüpontból."
+    "message": "Nyissa meg egyszer a címét, és fogadja el a tanúsítványát, majd adja meg a kódot a Beállítások, Távoli, Eszköz párosítása (vagy downloadmanagerbyshakilmahmud-cli pair) menüpontból."
   },
   "status_remote": {
     "message": "A letöltések ide mennek: $address$",

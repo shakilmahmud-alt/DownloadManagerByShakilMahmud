@@ -270,7 +270,7 @@
     "message": "Ghép nối"
   },
   "popup_remote_help": {
-    "message": "Mở địa chỉ của nó một lần và chấp nhận chứng chỉ của nó, sau đó nhập mã từ Tùy chọn, Từ xa, Ghép nối thiết bị (hoặc misterdownloadmanager-cli pair)."
+    "message": "Mở địa chỉ của nó một lần và chấp nhận chứng chỉ của nó, sau đó nhập mã từ Tùy chọn, Từ xa, Ghép nối thiết bị (hoặc downloadmanagerbyshakilmahmud-cli pair)."
   },
   "status_remote": {
     "message": "Tải xuống chuyển đến $address$",

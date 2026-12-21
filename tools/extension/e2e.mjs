@@ -1274,7 +1274,7 @@ let downloads = "";
 let ytdlp = "";
 // The ffmpeg the qualities case needs (E2E_FFMPEG, else one on PATH).
 let ffmpeg = "";
-const appExe = exe("misterdownloadmanager");
+const appExe = exe("downloadmanagerbyshakilmahmud");
 
 // One command to the instance over its channel (ipc.json), its one-line answer.
 function ipc(cmd, dir = data) {
@@ -1324,7 +1324,7 @@ function appProcesses() {
     [
       "-NoProfile",
       "-Command",
-      `Get-CimInstance Win32_Process -Filter "Name='misterdownloadmanager.exe'" | Where-Object { $_.ExecutablePath -eq '${p}' -and $_.CommandLine -notlike '*--headless*' } | ForEach-Object { "$($_.ProcessId) $($_.CommandLine -like '*--crash-monitor*')" }`,
+      `Get-CimInstance Win32_Process -Filter "Name='downloadmanagerbyshakilmahmud.exe'" | Where-Object { $_.ExecutablePath -eq '${p}' -and $_.CommandLine -notlike '*--headless*' } | ForEach-Object { "$($_.ProcessId) $($_.CommandLine -like '*--crash-monitor*')" }`,
     ],
     { encoding: "utf8" },
   ).stdout;
@@ -7484,7 +7484,7 @@ body{margin:0;font:16px system-ui}
   // browser can't start it), then put back.
   async reconnect(t) {
     const s = t.session;
-    const nmhost = exe("misterdownloadmanager-nmhost");
+    const nmhost = exe("downloadmanagerbyshakilmahmud-nmhost");
     const away = `${nmhost}.e2e-away`;
     const page = `${LAB}/page?video=${encodeURIComponent("/gen/1M/clip.mp4")}`;
     const clip = `${LAB}/gen/1M/clip.mp4`;
@@ -7749,7 +7749,7 @@ const KNOWN_BUGS = {};
 // Also this account's .torrent and magnet associations (TORRENT_KEYS), which Torrent settings'
 // switch writes (win32.rs set_torrent_handlers): no test instance may touch them (#1058); one
 // changed fails the run, after being put back.
-const HOST = "com.misterdownloadmanager.host";
+const HOST = "com.downloadmanagerbyshakilmahmud.host";
 const REG_KEYS = ["HKCU", "HKLM"].flatMap((root) => [
   ...[
     "Software\\Google\\Chrome\\NativeMessagingHosts",
@@ -7759,7 +7759,7 @@ const REG_KEYS = ["HKCU", "HKLM"].flatMap((root) => [
     "Software\\Mozilla\\NativeMessagingHosts",
   ].map((k) => [`${root}\\${k}\\${HOST}`, false]),
   [`${root}\\Software\\Google\\Chrome\\Extensions`, true],
-]).concat([".torrent", "magnet", "MisterDownloadManager.Torrent"].map((k) => [`HKCU\\Software\\Classes\\${k}`, false]));
+]).concat([".torrent", "magnet", "DownloadManagerByShakilMahmud.Torrent"].map((k) => [`HKCU\\Software\\Classes\\${k}`, false]));
 const TORRENT_KEYS = new Set(REG_KEYS.filter(([k]) => k.includes("\\Classes\\")).map(([k]) => k));
 
 // Linux and macOS: the host's manifests (`<HOST>.json`) in the home folder's browser folders,
@@ -7951,7 +7951,7 @@ async function run() {
     idmRunning = /IDMan\.exe/i.test(idm) || /STATE\s*:\s*4\s+RUNNING/i.test(driver);
     if (idmRunning && process.env.E2E_IDM_OK !== "1") throw new Error("Internet Download Manager (its program or its network driver) is running: quit it first (it takes the browsers' downloads), or set E2E_IDM_OK=1 if it leaves 127.0.0.1 alone");
   }
-  for (const p of [appExe, exe("misterdownloadmanager-nmhost"), exe("labserver")]) {
+  for (const p of [appExe, exe("downloadmanagerbyshakilmahmud-nmhost"), exe("labserver")]) {
     if (!fs.existsSync(p)) throw new Error(`build it first: ${p}`);
   }
   const t0 = Date.now();
@@ -8016,7 +8016,7 @@ async function run() {
   process.env.MDM_OFFSCREEN = "1";
 
   before = new Set(appProcesses().map(([pid]) => pid));
-  const nmhost = exe("misterdownloadmanager-nmhost");
+  const nmhost = exe("downloadmanagerbyshakilmahmud-nmhost");
   const results = [];
   let regBefore = null;
   let regCheck = null;
@@ -8076,7 +8076,7 @@ async function run() {
     // Linux and macOS: its manifests (files) are put back byte for byte at the end, so a lab
     // machine's (E2E_REPLACE_HOST=1) may be replaced while the run lasts. E2E_HOST_NAME never
     // touches the real name (testHost), so it runs beside an installed copy.
-    const key = "HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.misterdownloadmanager.host";
+    const key = "HKCU\\Software\\Google\\Chrome\\NativeMessagingHosts\\com.downloadmanagerbyshakilmahmud.host";
     const installed = WIN ? spawnSync("reg", ["query", key], { stdio: "ignore" }).status === 0 : regSnapshot().some((m) => m.bytes) && process.env.E2E_REPLACE_HOST !== "1";
     if (installed && !process.env.E2E_HOST_NAME) {
       throw new Error("Mister Download Manager's host is already registered (an installed copy): not touching it (E2E_HOST_NAME runs beside it)");

@@ -1345,9 +1345,9 @@ fn deliver(cmd: &mdm_ipc::Command) -> Result<(), Undelivered> {
     let app = match std::fs::read_to_string(dir.join("app-path")) {
         Ok(path) if !path.trim().is_empty() => PathBuf::from(path.trim()),
         _ => dir.join(if cfg!(windows) {
-            "misterdownloadmanager.exe"
+            "downloadmanagerbyshakilmahmud.exe"
         } else {
-            "misterdownloadmanager"
+            "downloadmanagerbyshakilmahmud"
         }),
     };
     let safari = SAFARI.load(std::sync::atomic::Ordering::Relaxed);
@@ -1957,7 +1957,7 @@ fn unregister(all_users: bool) -> Result<(), String> {
 
 /// Linux: where the .deb and .rpm install this program, which their manifests name.
 #[cfg(target_os = "linux")]
-const PACKAGED_HOST: &str = "/usr/bin/misterdownloadmanager-nmhost";
+const PACKAGED_HOST: &str = "/usr/bin/downloadmanagerbyshakilmahmud-nmhost";
 
 /// Linux (the .deb and .rpm build, tools/installer/build-linux.sh): the manifests for everyone,
 /// in each folder the browsers read them from (`mdm_ipc::browsers::LINUX_SYSTEM_HOST_DIRS`),
@@ -2010,7 +2010,7 @@ fn main() {
         )),
     };
     if let Err(e) = result {
-        eprintln!("misterdownloadmanager-nmhost: {e}");
+        eprintln!("downloadmanagerbyshakilmahmud-nmhost: {e}");
         std::process::exit(1);
     }
 }
@@ -2131,7 +2131,7 @@ mod tests {
     #[test]
     fn safari_helper_finds_its_app() {
         let exe = std::path::Path::new(
-            "/Applications/Download Manager by Shakil Mahmud.app/Contents/PlugIns/Download Manager by Shakil Mahmud.appex/Contents/MacOS/misterdownloadmanager-nmhost",
+            "/Applications/Download Manager by Shakil Mahmud.app/Contents/PlugIns/Download Manager by Shakil Mahmud.appex/Contents/MacOS/downloadmanagerbyshakilmahmud-nmhost",
         );
         assert_eq!(
             bundle_of(exe),

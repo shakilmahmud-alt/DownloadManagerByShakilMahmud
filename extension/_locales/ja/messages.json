@@ -270,7 +270,7 @@
     "message": "ペアリング"
   },
   "popup_remote_help": {
-    "message": "一度アドレスを開いて証明書を承認し、そのオプション、リモート、デバイスのペアリング (または misterdownloadmanager-cli pair) からコードを入力してください。"
+    "message": "一度アドレスを開いて証明書を承認し、そのオプション、リモート、デバイスのペアリング (または downloadmanagerbyshakilmahmud-cli pair) からコードを入力してください。"
   },
   "status_remote": {
     "message": "ダウンロードは $address$ に送信されます",

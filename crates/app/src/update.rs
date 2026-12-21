@@ -373,9 +373,9 @@ mod tests {
     fn old_names_go_only_after_an_older_versions_update() {
         let root = tempfile::tempdir().unwrap();
         let (dir, updates) = (root.path().join("app"), root.path().join("updates"));
-        let old = dir.join("misterdownloadmanager.exe.old");
+        let old = dir.join("downloadmanagerbyshakilmahmud.exe.old");
         std::fs::create_dir_all(&dir).unwrap();
-        std::fs::write(dir.join("misterdownloadmanager.exe"), "new").unwrap();
+        std::fs::write(dir.join("downloadmanagerbyshakilmahmud.exe"), "new").unwrap();
         std::fs::write(&old, "old").unwrap();
         tidy_programs(&dir, None, true);
         std::fs::create_dir_all(updates.join(UNPACKED)).unwrap();
@@ -385,7 +385,7 @@ mod tests {
         assert!(old.exists());
         tidy_programs(&dir, Some(&updates), true);
         assert!(!old.exists());
-        assert!(dir.join("misterdownloadmanager.exe").exists());
+        assert!(dir.join("downloadmanagerbyshakilmahmud.exe").exists());
     }
 
     #[test]

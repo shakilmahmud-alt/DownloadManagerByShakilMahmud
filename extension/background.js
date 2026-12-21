@@ -11,7 +11,7 @@
 // (the rules, the status, the pause) is kept in storage, not in memory.
 
 const ext = globalThis.browser ?? globalThis.chrome;
-const HOST = "com.misterdownloadmanager.host";
+const HOST = "com.downloadmanagerbyshakilmahmud.host";
 // The version as people read it ("0.6.0-pre.1", "0.6.0"): sent to the app with every message and
 // shown in the popup.
 const VERSION = displayVersion(ext.runtime.getManifest());

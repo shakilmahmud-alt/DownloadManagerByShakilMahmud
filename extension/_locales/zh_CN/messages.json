@@ -270,7 +270,7 @@
     "message": "配对"
   },
   "popup_remote_help": {
-    "message": "请先打开其地址并接受证书，然后输入其“选项”→“远程”→“配对设备”中显示的配对码（或 misterdownloadmanager-cli pair）。"
+    "message": "请先打开其地址并接受证书，然后输入其“选项”→“远程”→“配对设备”中显示的配对码（或 downloadmanagerbyshakilmahmud-cli pair）。"
   },
   "status_remote": {
     "message": "下载任务发送到 $address$",

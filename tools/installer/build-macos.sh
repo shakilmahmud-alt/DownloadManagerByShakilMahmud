@@ -22,7 +22,7 @@ forms="$(python3 "$root/tools/release/version.py" shell)" || { echo "tools/relea
 eval "$forms"
 version="$version_display"
 [ -n "$version" ] || { echo "no version in Cargo.toml" >&2; exit 1; }
-programs=(misterdownloadmanager misterdownloadmanager-nmhost misterdownloadmanager-cli misterdownloadmanager-mcp)
+programs=(downloadmanagerbyshakilmahmud downloadmanagerbyshakilmahmud-nmhost downloadmanagerbyshakilmahmud-cli downloadmanagerbyshakilmahmud-mcp)
 # Rust's target and the processor's name in the release files (as macOS calls it), with ':'.
 targets=(aarch64-apple-darwin:arm64 x86_64-apple-darwin:x86_64)
 
@@ -94,7 +94,7 @@ for pair in "${targets[@]}"; do
   <key>CFBundleVersion</key><string>$version_apple</string>
   <key>CFBundleShortVersionString</key><string>$version_base</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleExecutable</key><string>misterdownloadmanager</string>
+  <key>CFBundleExecutable</key><string>downloadmanagerbyshakilmahmud</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>LSMinimumSystemVersion</key><string>11.0</string>
   <key>NSHighResolutionCapable</key><true/>
@@ -146,13 +146,13 @@ EOF
   plutil -lint "$app/Contents/Info.plist"
   # The Safari extension (it carries its own copy of the helper, signed for its sandbox).
   "$root/tools/safari/build-appex.sh" "$app" "$arch-apple-macos14.0" "$root/target/extension/safari" \
-    "$app/Contents/MacOS/misterdownloadmanager-nmhost" "$version" "$sign"
+    "$app/Contents/MacOS/downloadmanagerbyshakilmahmud-nmhost" "$version" "$sign"
   # The helper programs, then the app, which signs its own program (not --deep: that would sign
   # the extension again, without the entitlements it was given). Signing the app's own program
   # alone asks for the others to be signed already, which Intel builds made on an Apple Silicon
   # Mac are not (the linker signs only its own processor's).
   for p in "${programs[@]}"; do
-    [ "$p" = misterdownloadmanager ] || codesign --force ${sign_opts[@]+"${sign_opts[@]}"} --sign "$sign" "$app/Contents/MacOS/$p"
+    [ "$p" = downloadmanagerbyshakilmahmud ] || codesign --force ${sign_opts[@]+"${sign_opts[@]}"} --sign "$sign" "$app/Contents/MacOS/$p"
   done
   codesign --force ${sign_opts[@]+"${sign_opts[@]}"} --sign "$sign" "$app"
   codesign --verify --strict --deep "$app"

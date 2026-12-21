@@ -454,16 +454,16 @@ pub fn clear_replaced(dir: &Path) {
 /// The files an MDM package puts in the program's folder itself: the Windows zips'
 /// (tools/installer/build.ps1) and the Linux tar.gz's (build-linux.sh).
 const OWN_FILES: [&str; 13] = [
-    "misterdownloadmanager.exe",
-    "misterdownloadmanager-nmhost.exe",
-    "misterdownloadmanager-cli.exe",
-    "misterdownloadmanager-mcp.exe",
+    "downloadmanagerbyshakilmahmud.exe",
+    "downloadmanagerbyshakilmahmud-nmhost.exe",
+    "downloadmanagerbyshakilmahmud-cli.exe",
+    "downloadmanagerbyshakilmahmud-mcp.exe",
     "LICENSE.txt",
     "ATTRIBUTION.txt",
-    "misterdownloadmanager",
-    "misterdownloadmanager-nmhost",
-    "misterdownloadmanager-cli",
-    "misterdownloadmanager-mcp",
+    "downloadmanagerbyshakilmahmud",
+    "downloadmanagerbyshakilmahmud-nmhost",
+    "downloadmanagerbyshakilmahmud-cli",
+    "downloadmanagerbyshakilmahmud-mcp",
     "mdm-firefox.xpi",
     "LICENSE",
     "ATTRIBUTION.md",
@@ -874,11 +874,11 @@ Connection: close
     fn a_linux_copy_knows_its_package_manager() {
         let owner = |who: &'static str| {
             move |tool: &str, args: &[&str]| {
-                assert_eq!(args.last(), Some(&"/usr/bin/misterdownloadmanager"));
+                assert_eq!(args.last(), Some(&"/usr/bin/downloadmanagerbyshakilmahmud"));
                 tool == who
             }
         };
-        let exe = Path::new("/usr/bin/misterdownloadmanager");
+        let exe = Path::new("/usr/bin/downloadmanagerbyshakilmahmud");
         assert_eq!(linux_package(exe, &owner("dpkg-query")), Install::Deb);
         assert_eq!(linux_package(exe, &owner("rpm")), Install::Rpm);
         // An Arch package (pacman), or in /usr/bin with no package manager MDM knows: the
@@ -890,14 +890,14 @@ Connection: close
         assert_eq!(linux_package(exe, &both), Install::Deb);
         // The .tar.gz unpacked in the home folder, /opt or /usr/local: MDM's own to replace.
         let nobody = |_: &str, _: &[&str]| false;
-        let home = Path::new("/home/me/MisterDownloadManager/misterdownloadmanager");
+        let home = Path::new("/home/me/DownloadManagerByShakilMahmud/downloadmanagerbyshakilmahmud");
         assert_eq!(linux_package(home, &nobody), Install::TarGz);
         assert_eq!(
-            linux_package(Path::new("/opt/mdm/misterdownloadmanager"), &nobody),
+            linux_package(Path::new("/opt/mdm/downloadmanagerbyshakilmahmud"), &nobody),
             Install::TarGz
         );
         assert_eq!(
-            linux_package(Path::new("/usr/local/bin/misterdownloadmanager"), &nobody),
+            linux_package(Path::new("/usr/local/bin/downloadmanagerbyshakilmahmud"), &nobody),
             Install::TarGz
         );
         // MDM updates neither another package manager's copy nor a build of its own.
@@ -907,14 +907,14 @@ Connection: close
     #[test]
     fn bundles_on_a_mac() {
         let exe = Path::new(
-            "/Applications/Download Manager by Shakil Mahmud.app/Contents/MacOS/misterdownloadmanager",
+            "/Applications/Download Manager by Shakil Mahmud.app/Contents/MacOS/downloadmanagerbyshakilmahmud",
         );
         assert_eq!(
             app_bundle(exe).as_deref(),
             Some(Path::new("/Applications/Download Manager by Shakil Mahmud.app"))
         );
         assert_eq!(
-            app_bundle(Path::new("/usr/bin/misterdownloadmanager")),
+            app_bundle(Path::new("/usr/bin/downloadmanagerbyshakilmahmud")),
             None
         );
     }
@@ -1064,19 +1064,19 @@ Connection: close
         let root = tempfile::tempdir().unwrap();
         let target = root.path();
         let stay = [
-            ("misterdownloadmanager.exe", "new"),
+            ("downloadmanagerbyshakilmahmud.exe", "new"),
             ("LICENSE.txt", "new"),
             ("extension/chromium/background.js", "new"),
             // Nothing replaced these, so no update set them aside.
-            ("misterdownloadmanager-cli.exe.old", "mine"),
+            ("downloadmanagerbyshakilmahmud-cli.exe.old", "mine"),
             ("extension/chromium/orphan.old", "mine"),
-            ("misterdownloadmanager-settings.old", "mine"),
+            ("downloadmanagerbyshakilmahmud-settings.old", "mine"),
         ];
         write(target, &[&THEIRS[..], &stay].concat());
         write(
             target,
             &[
-                ("misterdownloadmanager.exe.old", "old"),
+                ("downloadmanagerbyshakilmahmud.exe.old", "old"),
                 ("LICENSE.txt.old", "old"),
                 ("extension/chromium/background.js.old", "old"),
             ],
@@ -1120,8 +1120,8 @@ Connection: close
 
     #[test]
     fn a_program_an_update_moved_away_still_knows_its_place() {
-        let place = PathBuf::from("/opt/mdm/misterdownloadmanager");
-        let moved = PathBuf::from("/opt/mdm/.mdm-replaced/misterdownloadmanager");
+        let place = PathBuf::from("/opt/mdm/downloadmanagerbyshakilmahmud");
+        let moved = PathBuf::from("/opt/mdm/.mdm-replaced/downloadmanagerbyshakilmahmud");
         assert_eq!(program_place(moved), place);
         assert_eq!(program_place(place.clone()), place);
     }

@@ -270,7 +270,7 @@
     "message": "페어링"
   },
   "popup_remote_help": {
-    "message": "해당 주소를 한 번 열고 인증서를 수락한 다음, 옵션, 원격, 장치 페어링(또는 misterdownloadmanager-cli pair)에서 코드를 입력하세요."
+    "message": "해당 주소를 한 번 열고 인증서를 수락한 다음, 옵션, 원격, 장치 페어링(또는 downloadmanagerbyshakilmahmud-cli pair)에서 코드를 입력하세요."
   },
   "status_remote": {
     "message": "$address$으로 다운로드",

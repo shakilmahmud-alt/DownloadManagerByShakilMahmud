@@ -270,7 +270,7 @@
     "message": "配對"
   },
   "popup_remote_help": {
-    "message": "開啟其位址一次並接受其憑證，然後從其「選項」、「遠端」、「配對裝置」(或 misterdownloadmanager-cli pair) 輸入代碼。"
+    "message": "開啟其位址一次並接受其憑證，然後從其「選項」、「遠端」、「配對裝置」(或 downloadmanagerbyshakilmahmud-cli pair) 輸入代碼。"
   },
   "status_remote": {
     "message": "下載項目傳送至 $address$",

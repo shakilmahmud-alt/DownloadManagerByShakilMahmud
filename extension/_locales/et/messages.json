@@ -270,7 +270,7 @@
     "message": "Seo"
   },
   "popup_remote_help": {
-    "message": "Avage selle aadress üks kord ja aktsepteerige selle sertifikaat, seejärel sisestage kood selle valikutest Options, Remote, Pair a device (või misterdownloadmanager-cli pair)."
+    "message": "Avage selle aadress üks kord ja aktsepteerige selle sertifikaat, seejärel sisestage kood selle valikutest Options, Remote, Pair a device (või downloadmanagerbyshakilmahmud-cli pair)."
   },
   "status_remote": {
     "message": "Allalaadimised lähevad asukohta $address$",

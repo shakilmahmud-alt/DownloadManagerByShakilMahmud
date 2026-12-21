@@ -427,7 +427,7 @@ const ok = (what) => {
   const cookies = calls.find((c) => c[0] === "cookies");
   assert.deepEqual(cookies[1], { url: "https://x/a.zip", storeId: "firefox-container-2" });
   const native = calls.find((c) => c[0] === "native");
-  assert.equal(native[1], "com.misterdownloadmanager.host");
+  assert.equal(native[1], "com.downloadmanagerbyshakilmahmud.host");
   const m = native[2];
   assert.deepEqual(
     [m.url, m.referrer, m.cookies, m.filename, m.size, m.mime, m.userAgent, m.v],
@@ -8166,7 +8166,7 @@ const until = async (what, ms, check) => {
     hand(listeners, 801);
     // Opened as the job starts, before the app (answering in 150 ms) was asked.
     assert.equal(silent().length, 1, "an old worker holds a port while the app is asked");
-    assert.equal(silent()[0].name, "com.misterdownloadmanager.host", "to the host");
+    assert.equal(silent()[0].name, "com.downloadmanagerbyshakilmahmud.host", "to the host");
     assert.equal(natives(calls).length, 0, "before the app answered");
     await until("the download handed over", 10000, () => natives(calls).length === 1);
     const answered = Date.now();

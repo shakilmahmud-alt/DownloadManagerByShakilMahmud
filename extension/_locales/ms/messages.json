@@ -270,7 +270,7 @@
     "message": "Pasangkan"
   },
   "popup_remote_help": {
-    "message": "Buka alamatnya sekali dan terima sijilnya, kemudian masukkan kod dari Pilihannya, Jauh, Pasangkan peranti (atau misterdownloadmanager-cli pair)."
+    "message": "Buka alamatnya sekali dan terima sijilnya, kemudian masukkan kod dari Pilihannya, Jauh, Pasangkan peranti (atau downloadmanagerbyshakilmahmud-cli pair)."
   },
   "status_remote": {
     "message": "Muat turun pergi ke $address$",

@@ -270,7 +270,7 @@
     "message": "Susieti"
   },
   "popup_remote_help": {
-    "message": "Atidarykite jo adresą vieną kartą ir priimkite jo sertifikatą, tada įveskite kodą iš „Parinktys“, „Nuotolinis“, „Susieti įrenginį“ (arba „misterdownloadmanager-cli pair“)."
+    "message": "Atidarykite jo adresą vieną kartą ir priimkite jo sertifikatą, tada įveskite kodą iš „Parinktys“, „Nuotolinis“, „Susieti įrenginį“ (arba „downloadmanagerbyshakilmahmud-cli pair“)."
   },
   "status_remote": {
     "message": "Atsisiuntimai siunčiami į $address$",

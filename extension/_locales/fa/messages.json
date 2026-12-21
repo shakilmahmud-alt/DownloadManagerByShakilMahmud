@@ -270,7 +270,7 @@
     "message": "جفت کردن"
   },
   "popup_remote_help": {
-    "message": "یک بار آدرس آن را باز کنید و گواهی آن را بپذیرید، سپس کدی را از گزینه‌ها، از راه دور، جفت کردن دستگاه (یا misterdownloadmanager-cli pair) وارد کنید."
+    "message": "یک بار آدرس آن را باز کنید و گواهی آن را بپذیرید، سپس کدی را از گزینه‌ها، از راه دور، جفت کردن دستگاه (یا downloadmanagerbyshakilmahmud-cli pair) وارد کنید."
   },
   "status_remote": {
     "message": "دانلودها به $address$ می‌روند",

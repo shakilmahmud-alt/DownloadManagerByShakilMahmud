@@ -270,7 +270,7 @@
     "message": "Emparelhar"
   },
   "popup_remote_help": {
-    "message": "Abra o endereço uma vez e aceite o certificado, depois insira um código de suas Opções, Remoto, Emparelhar um dispositivo (ou misterdownloadmanager-cli pair)."
+    "message": "Abra o endereço uma vez e aceite o certificado, depois insira um código de suas Opções, Remoto, Emparelhar um dispositivo (ou downloadmanagerbyshakilmahmud-cli pair)."
   },
   "status_remote": {
     "message": "Os downloads vão para $address$",

@@ -270,7 +270,7 @@
     "message": "Asociați"
   },
   "popup_remote_help": {
-    "message": "Deschideți adresa o dată și acceptați certificatul, apoi introduceți un cod din Opțiuni, la distanță, Asociați un dispozitiv (sau misterdownloadmanager-cli pair)."
+    "message": "Deschideți adresa o dată și acceptați certificatul, apoi introduceți un cod din Opțiuni, la distanță, Asociați un dispozitiv (sau downloadmanagerbyshakilmahmud-cli pair)."
   },
   "status_remote": {
     "message": "Descărcările merg la $address$",

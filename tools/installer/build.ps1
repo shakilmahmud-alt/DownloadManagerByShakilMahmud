@@ -43,8 +43,8 @@ $bin = Join-Path $root "target\$target\release"
 # their processor (crates/tools/src/update.rs Install::assets_of).
 $suffix = if ($Windows7) { "-win7-$Arch" } elseif ($Arch -eq "x64") { "" } else { "-$Arch" }
 $plain = if ($Windows7) { "win7-$Arch" } else { $Arch }
-$programs = "misterdownloadmanager.exe", "misterdownloadmanager-nmhost.exe",
-  "misterdownloadmanager-cli.exe", "misterdownloadmanager-mcp.exe"
+$programs = "downloadmanagerbyshakilmahmud.exe", "downloadmanagerbyshakilmahmud-nmhost.exe",
+  "downloadmanagerbyshakilmahmud-cli.exe", "downloadmanagerbyshakilmahmud-mcp.exe"
 
 # The version (tools/release/version.py, from Cargo.toml): the files' names and Apps & features say
 # its display form (0.6.0-pre.1), the setup's file version Windows' four numbers (win4).

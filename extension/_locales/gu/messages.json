@@ -270,7 +270,7 @@
     "message": "જોડી બનાવો"
   },
   "popup_remote_help": {
-    "message": "તેનું સરનામું એકવાર ખોલો અને તેનું પ્રમાણપત્ર સ્વીકારો, પછી તેના Options, Remote, Pair a device (અથવા misterdownloadmanager-cli pair) માંથી કોડ દાખલ કરો."
+    "message": "તેનું સરનામું એકવાર ખોલો અને તેનું પ્રમાણપત્ર સ્વીકારો, પછી તેના Options, Remote, Pair a device (અથવા downloadmanagerbyshakilmahmud-cli pair) માંથી કોડ દાખલ કરો."
   },
   "status_remote": {
     "message": "ડાઉનલોડ્સ $address$ પર જાય છે",

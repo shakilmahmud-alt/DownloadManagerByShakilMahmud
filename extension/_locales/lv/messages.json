@@ -270,7 +270,7 @@
     "message": "Savienot"
   },
   "popup_remote_help": {
-    "message": "Vienreiz atveriet tā adresi un pieņemiet tā sertifikātu, pēc tam ievadiet kodu no tā Iespējas, Attālināti, Savienot ierīci (vai misterdownloadmanager-cli pair)."
+    "message": "Vienreiz atveriet tā adresi un pieņemiet tā sertifikātu, pēc tam ievadiet kodu no tā Iespējas, Attālināti, Savienot ierīci (vai downloadmanagerbyshakilmahmud-cli pair)."
   },
   "status_remote": {
     "message": "Lejupielādes tiek sūtītas uz $address$",

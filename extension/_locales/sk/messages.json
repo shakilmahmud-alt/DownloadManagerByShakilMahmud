@@ -270,7 +270,7 @@
     "message": "Spárovať"
   },
   "popup_remote_help": {
-    "message": "Otvorte jeho adresu raz a prijmite jeho certifikát, potom zadajte kód z jeho Možnosti, Vzdialené, Spárovať zariadenie (alebo misterdownloadmanager-cli pair)."
+    "message": "Otvorte jeho adresu raz a prijmite jeho certifikát, potom zadajte kód z jeho Možnosti, Vzdialené, Spárovať zariadenie (alebo downloadmanagerbyshakilmahmud-cli pair)."
   },
   "status_remote": {
     "message": "Sťahovania idú na $address$",

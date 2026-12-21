@@ -270,7 +270,7 @@
     "message": "Par"
   },
   "popup_remote_help": {
-    "message": "Åbn dens adresse én gang, og acceptér dens certifikat, og angiv derefter en kode fra dens Indstillinger, Fjernbetjening, Par en enhed (eller misterdownloadmanager-cli pair)."
+    "message": "Åbn dens adresse én gang, og acceptér dens certifikat, og angiv derefter en kode fra dens Indstillinger, Fjernbetjening, Par en enhed (eller downloadmanagerbyshakilmahmud-cli pair)."
   },
   "status_remote": {
     "message": "Downloads sendes til $address$",

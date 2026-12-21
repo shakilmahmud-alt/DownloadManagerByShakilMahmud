@@ -270,7 +270,7 @@
     "message": "Koppelen"
   },
   "popup_remote_help": {
-    "message": "Open het adres eenmaal en accepteer het certificaat, voer daarna een code in via de Opties, Extern, Een apparaat koppelen (of misterdownloadmanager-cli pair)."
+    "message": "Open het adres eenmaal en accepteer het certificaat, voer daarna een code in via de Opties, Extern, Een apparaat koppelen (of downloadmanagerbyshakilmahmud-cli pair)."
   },
   "status_remote": {
     "message": "Downloads gaan naar $address$",

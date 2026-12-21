@@ -270,7 +270,7 @@
     "message": "จับคู่"
   },
   "popup_remote_help": {
-    "message": "เปิดที่อยู่ของเครื่องหนึ่งครั้งและยอมรับใบรับรอง จากนั้นป้อนรหัสจากตัวเลือก ระยะไกล จับคู่อุปกรณ์ (หรือ misterdownloadmanager-cli pair)"
+    "message": "เปิดที่อยู่ของเครื่องหนึ่งครั้งและยอมรับใบรับรอง จากนั้นป้อนรหัสจากตัวเลือก ระยะไกล จับคู่อุปกรณ์ (หรือ downloadmanagerbyshakilmahmud-cli pair)"
   },
   "status_remote": {
     "message": "กำลังส่งการดาวน์โหลดไปยัง $address$",
