@@ -566,6 +566,7 @@ enum Cmd {
     /// Help → a page of the website (`""` = home).
     HelpPage(&'static str),
     Shortcuts,
+    DownloadExtension,
     ReportProblem,
     CheckUpdates,
     About,
@@ -14236,6 +14237,9 @@ impl App {
             }
             Cmd::HelpPage(page) => crate::help::open_page(page),
             Cmd::Shortcuts => self.shortcuts = Some(crate::help::Shortcuts),
+            Cmd::DownloadExtension => {
+                crate::launch::open_page(&format!("{}/download.html", crate::help::SITE));
+            }
             Cmd::ReportProblem => crate::help::report_problem(),
             // The phone: its own Updates page (Google Play's edition: where updates come from).
             // Updates are by hand: the website's Download page has the newest files.
@@ -15720,6 +15724,7 @@ impl App {
                     true,
                     false,
                 ),
+                I("Download &Extension", Cmd::DownloadExtension, true, false),
                 I("&Report a problem", Cmd::ReportProblem, true, false),
                 Sep,
                 I("Check for &updates...", Cmd::CheckUpdates, true, false),
