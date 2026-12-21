@@ -145,8 +145,10 @@ for pair in "${targets[@]}"; do
 EOF
   plutil -lint "$app/Contents/Info.plist"
   # The Safari extension (it carries its own copy of the helper, signed for its sandbox).
-  "$root/tools/safari/build-appex.sh" "$app" "$arch-apple-macos14.0" "$root/target/extension/safari" \
-    "$app/Contents/MacOS/downloadmanagerbyshakilmahmud-nmhost" "$version" "$sign"
+  if [ -f "$root/tools/safari/build-appex.sh" ]; then
+    "$root/tools/safari/build-appex.sh" "$app" "$arch-apple-macos14.0" "$root/target/extension/safari" \
+      "$app/Contents/MacOS/downloadmanagerbyshakilmahmud-nmhost" "$version" "$sign"
+  fi
   # The helper programs, then the app, which signs its own program (not --deep: that would sign
   # the extension again, without the entitlements it was given). Signing the app's own program
   # alone asks for the others to be signed already, which Intel builds made on an Apple Silicon
