@@ -30,7 +30,7 @@ use crate::proc::{AgentPick, ProcError, is_mobile_agent};
 
 /// Where the current list is fetched from.
 pub const LIST_URL: &str =
-    "https://raw.githubusercontent.com/shakilmahmud-alt/downloadmanager/main/data/user-agents.json";
+    "https://raw.githubusercontent.com/shakilmahmud-alt/DownloadManagerByShakilMahmud/main/data/user-agents.json";
 /// The list the app ships, from the same file at its release.
 const BUILT_IN: &str = include_str!("../../../data/user-agents.json");
 /// The file's format this app reads.
